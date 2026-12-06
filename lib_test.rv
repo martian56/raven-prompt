@@ -1,5 +1,6 @@
 import std.string
 from std.test import assert_true, assert_false, assert_eq_int
+from "github.com/martian56/raven-color" import set_enabled
 from "./lib" import yes_no, parse_choice, prompt
 
 fun test_yes_no() {
@@ -21,6 +22,7 @@ fun test_parse_choice() {
 }
 
 fun test_prompt_is_styled() {
+    set_enabled(true)
     let p = prompt("Name")
     assert_true(p.contains("Name"))
     assert_true(p.contains("\u{1b}[36"))
